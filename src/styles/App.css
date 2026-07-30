@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* tema claro */
+.app--claro {
+  background-color: #f4f5f7;
+  color: #1c1c1c;
+}
+
+/* tema escuro */
+.app--escuro {
+  background-color: #14161c;
+  color: #f1f1f1;
+}
+
+.topo {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+}
+
+.topo__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topo h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  color: #cc0000;
+}
+
+.app--escuro .topo h1 {
+  color: #ff5c5c;
+}
+
+.botao-tema {
+  border: 1px solid #999;
+  background: transparent;
+  color: inherit;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.botao-tema:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.app--escuro .botao-tema:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.botao-tema:focus-visible,
+.card__botao:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #2f7de1;
+  outline-offset: 2px;
+}
+
+.contador {
+  margin-top: 10px;
+  font-weight: 600;
+  background: #fff2b8;
+  color: #4a3b00;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.app--escuro .contador {
+  background: #4a3b00;
+  color: #fff2b8;
+}
+
+.filtros {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filtros__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filtros__campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filtros__campo input,
+.filtros__campo select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  min-width: 200px;
+  background: #fff;
+  color: #1c1c1c;
+}
+
+.filtros__campo input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filtros__campo input:hover {
+  border-color: #999;
+}
+
+.app--escuro .filtros__campo input,
+.app--escuro .filtros__campo select {
+  background: #22242c;
+  color: #f1f1f1;
+  border-color: #444;
+}
+
+/* select customizado: remove a aparencia padrao do navegador
+   pra poder trocar a setinha por uma nossa e deixar consistente
+   entre os navegadores */
+.select-embrulho {
+  position: relative;
+  min-width: 200px;
+}
+
+.select-embrulho::after {
+  content: "▾";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #cc0000;
+  font-size: 0.8rem;
+}
+
+.app--escuro .select-embrulho::after {
+  color: #ff5c5c;
+}
+
+.select-embrulho select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding-right: 30px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select-embrulho select:hover {
+  border-color: #999;
+}
+
+.app--escuro .select-embrulho select:hover {
+  border-color: #666;
+}
+
+.select-embrulho select:focus-visible {
+  border-color: #2f7de1;
+}
+
+/* botao "so favoritos": mesma linguagem visual do botao de tema,
+   mas fica marcado (dourado) quando o filtro esta ativo */
+.botao-favoritos {
+  border: 1px solid #cc0000;
+  background: transparent;
+  color: #cc0000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 200px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.botao-favoritos:hover {
+  background: rgba(204, 0, 0, 0.08);
+}
+
+.app--escuro .botao-favoritos {
+  color: #ff5c5c;
+  border-color: #ff5c5c;
+}
+
+.app--escuro .botao-favoritos:hover {
+  background: rgba(255, 92, 92, 0.12);
+}
+
+.botao-favoritos[aria-pressed="true"] {
+  background: #f5c518;
+  border-color: #f5c518;
+  color: #4a3b00;
+}
+
+.botao-favoritos[aria-pressed="true"]:hover {
+  background: #e0b200;
+}
+
+.botao-favoritos:focus-visible {
+  outline: 3px solid #2f7de1;
+  outline-offset: 2px;
+}
+
+.lista-cards {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  --cor-tipo: #919aa2;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  border-left: 6px solid var(--cor-tipo);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+/* cor de cada tipo, usada na faixa lateral do card e no rótulo de tipo */
+.card--tipo-agua { --cor-tipo: #3b8beb; }
+.card--tipo-fogo { --cor-tipo: #f08030; }
+.card--tipo-grama { --cor-tipo: #63bc5a; }
+.card--tipo-inseto { --cor-tipo: #91c12f; }
+.card--tipo-psiquico { --cor-tipo: #f95587; }
+.card--tipo-sombrio { --cor-tipo: #5a5366; }
+.card--tipo-normal { --cor-tipo: #919aa2; }
+.card--tipo-dragao { --cor-tipo: #7038f8; }
+.card--tipo-fantasma { --cor-tipo: #5269ad; }
+.card--tipo-pedra { --cor-tipo: #b9a256; }
+.card--tipo-voador { --cor-tipo: #7ba4e8; }
+.card--tipo-terra { --cor-tipo: #d97845; }
+.card--tipo-fada { --cor-tipo: #ee99ac; }
+.card--tipo-eletrico { --cor-tipo: #e8c035; }
+.card--tipo-lutador { --cor-tipo: #ce416b; }
+
+.app--escuro .card {
+  background: #1e2029;
+}
+
+.card--favorito {
+  outline: 3px solid #f5c518;
+  outline-offset: -2px;
+  animation: pulso 0.35s ease;
+}
+
+@keyframes pulso {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.card__img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  background: #eef1f7;
+  padding: 8px;
+}
+
+.app--escuro .card__img {
+  background: #2a2d38;
+}
+
+.card__conteudo {
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card__cabecalho h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.card__tipo {
+  font-size: 0.75rem;
+  background: var(--cor-tipo);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app--escuro .card__tipo {
+  background: var(--cor-tipo);
+  color: #fff;
+}
+
+.card__descricao {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  margin: 0;
+  flex: 1;
+  color: #444;
+}
+
+.app--escuro .card__descricao {
+  color: #c7c7c7;
+}
+
+.card__botao {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cc0000;
+  background: #fff;
+  color: #cc0000;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card__botao:hover {
+  background: #cc0000;
+  color: #fff;
+}
+
+.card--favorito .card__botao {
+  background: #f5c518;
+  border-color: #f5c518;
+  color: #4a3b00;
+}
+
+.card--favorito .card__botao:hover {
+  background: #e0b200;
+}
+
+.vazio {
+  max-width: 1000px;
+  margin: 40px auto;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #777;
+}
+
+.rodape {
+  max-width: 1000px;
+  margin: 32px auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+}
